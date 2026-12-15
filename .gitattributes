@@ -1,0 +1,3 @@
+# Aucune conversion de fin de ligne : les empreintes du manifeste doivent rester justes apres git clone.
+# No line-ending conversion: manifest fingerprints must stay valid after git clone.
+* -text

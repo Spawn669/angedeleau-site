@@ -1,0 +1,34 @@
+# Sorties locales du banc et du vérificateur / Local bench and checker outputs
+captures/
+sortie*.txt
+output*.txt
+*.png
+!site/**/*.png
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Système / OS
+Thumbs.db
+desktop.ini
+.DS_Store
+*.lnk
+
+# Éditeurs / Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Secrets : rien de tel ne doit exister ici / Nothing like this may exist here
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*.kdbx
+id_*
