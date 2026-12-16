@@ -1,5 +1,5 @@
-version: v1.0.1f
-gel: 2026-12-16T15:33:28Z
-manifeste-sha256: 77ddfca520c7b6807d8c62671c9d13abde4bc147043d328b26c50738860c44d5
-fichiers: 30
-methode: liste triee « sha256  chemin » de tous les fichiers du site sauf version.txt, calculee apres avoir remplace, dans les seuls fichiers .html, la chaine « v1.0.1f · 77ddfca5 » du pied par « v1.0.1f · 00000000 » ; tous les autres fichiers (css, svg, webp, txt, _headers) sont pris tels quels. Le pied affiche les 8 premiers caracteres de ce manifeste.
+version: v1.1.0
+gel: 2026-12-16T21:07:55Z
+manifeste-sha256: e095770afcd60a933f6ae77ab9394ffdc4cdc360d022a16e3e77d06a967b18dc
+fichiers: 34
+methode: liste triee « sha256  chemin » de tous les fichiers du site sauf version.txt, calculee apres avoir remplace, dans les seuls fichiers .html, la chaine « v1.1.0 · e095770a » du pied par « v1.1.0 · 00000000 » ; tous les autres fichiers (css, svg, webp, txt, _headers) sont pris tels quels. Le pied affiche les 8 premiers caracteres de ce manifeste.
