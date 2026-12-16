@@ -1,3 +1,4 @@
+# banc_site_v101f.py (v1.0.1f) : fabrique par faire_banc_v101f.py depuis banc_site_v101e.py (voir son en-tete).
 # banc_site_v101e.py (v1.0.1e, consignes 0856/0857/0919/0923, 16/12/2026) : copie de banc_site_v101.py, fabriquee par faire_banc_v101e.py.
 # AJOUTS v1.0.1e : _headers TOUJOURS identique a la v1.0.1d (79da465a, aucune regle de securite changee) ; .svg de l'essaim servi ;
 #   vues essaim/swarm visees ; C9 de la porte rouge sans la promesse repetee (B319) ; E1-E3 : essaim-fr/en.svg autonomes (0 script,
@@ -56,8 +57,8 @@ csp = re.search(r"Content-Security-Policy: (.*)", open(fh, encoding="utf-8").rea
 ROUTES = {"/": "index.html", "/home": "home.html", "/red": "red.html", "/blue": "blue.html", "/business": "business.html", "/book": "book.html",
           "/legal": "legal.html", "/join": "join.html", "/fr": "fr.html", "/fr/accueil": "fr/accueil.html", "/fr/rouge": "fr/rouge.html",
           "/fr/bleue": "fr/bleue.html", "/fr/entreprise": "fr/entreprise.html", "/fr/livre": "fr/livre.html", "/fr/mentions": "fr/mentions.html",
-          "/fr/rejoindre": "fr/rejoindre.html"}
-TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css", ".webp": "image/webp", ".svg": "image/svg+xml"}
+          "/fr/rejoindre": "fr/rejoindre.html", "/agents": "agents.html", "/fr/agents": "fr/agents.html", "/missions": "missions.html", "/fr/missions": "fr/missions.html"}
+TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css", ".webp": "image/webp", ".svg": "image/svg+xml", ".txt": "text/plain; charset=utf-8"}
 TAILLES = [(375, 667), (390, 844), (1366, 640), (1920, 1080), (680, 594), (768, 600), (1024, 600), (1280, 600), (812, 375)]
 MODE = sys.argv[5]; assert MODE in ("ferme", "ouvert")
 if len(sys.argv) > 4: TAILLES = [tuple(int(x) for x in sys.argv[4].split('x'))]  # une taille par lancement (memoire)
@@ -71,6 +72,13 @@ if MODE == "ouvert": EXT_PERMIS[GH] = PAGES_GH
 # v1.0.1e (consigne 1016, decision 110 bis) : lien simple vers le Short publie, chacun sur sa porte bleue
 EXT_PERMIS["https://www.youtube.com/shorts/DvAZLztVByc"] = {"fr/bleue.html"}
 EXT_PERMIS["https://www.youtube.com/shorts/SxggLsx8CCw"] = {"blue.html"}
+# v1.0.1f : le depot depuis /agents ; les tickets de mission (modele mission.md) depuis /missions seulement
+if MODE == "ouvert": EXT_PERMIS[GH] = PAGES_GH | {"agents.html", "fr/agents.html"}
+EXT_PERMIS[GH + "/security/advisories/new"] = {"agents.html", "fr/agents.html", "missions.html", "fr/missions.html"}  # Gemini 018 : signalement prive en lien
+for f_ in ("missions.html", "fr/missions.html"):
+    for u_ in re.findall(r'href="([^"]+)"', open(os.path.join(S, f_), encoding="utf-8").read()):
+        u_ = u_.replace("&amp;", "&")
+        if u_.startswith(GH + "/issues/new?template=mission.md&title="): EXT_PERMIS.setdefault(u_, set()).add(f_)
 
 # ---- controles statiques ----
 class P(HTMLParser):
@@ -89,7 +97,7 @@ class P(HTMLParser):
 pages = {}
 for f in glob.glob(os.path.join(S, "**", "*.html"), recursive=True):
     p = P(); txt = open(f, encoding="utf-8").read(); p.feed(txt); pages[os.path.relpath(f, S).replace(os.sep, "/")] = (p, txt)
-ok(sorted(k for k in pages if k != "404.html") == sorted(ROUTES.values()), f"16 pages + 404 presentes ({len(pages)} fichiers html)")
+ok(sorted(k for k in pages if k != "404.html") == sorted(ROUTES.values()), f"20 pages + 404 presentes ({len(pages)} fichiers html)")
 externes = {}; casses = []
 for f, (p, txt) in sorted(pages.items()):
     ok(p.styles == 0, f"{f} : 0 attribut style ({p.styles})")
@@ -135,7 +143,11 @@ for f, (p, txt) in sorted(pages.items()):
     if f.startswith("fr"):
         m = TUTOI.search(v); ok(not m, f"{f} : aucun tutoiement" + (f" ({m.group(0).strip()})" if m else ""))
     m = POSTAL.search(v.replace(HEBERGEUR, "")); ok(not m, f"{f} : aucune adresse postale (hors hebergeur, mention legale)" + (f" ({m.group(0)})" if m else ""))
-    ok(not re.search(r"angedeleau\.com/|www\.angedeleau\.com", txt), f"{f} : aucun lien ou adresse web angedeleau.com")
+    t_ = txt
+    if f in ("agents.html", "fr/agents.html"):  # 1328 : seuls www.angedeleau.com et github.com/Spawn669 font foi, ecrit en texte (jamais en lien)
+        ok(not re.search(r'href="[^"]*angedeleau\.com', txt), f"{f} : angedeleau.com jamais en lien")
+        t_ = t_.replace("https://www.angedeleau.com/agents.txt", "").replace("www.angedeleau.com", "")
+    ok(not re.search(r"angedeleau\.com/|www\.angedeleau\.com", t_), f"{f} : aucun lien ou adresse web angedeleau.com" + (" (hors mention qui fait foi)" if t_ != txt else ""))
     nv = len(re.findall(r'class="vue[ "]', txt))
     if nv: lignes.append(f"INFO  {f} : {nv} ecran(s) glissant(s)")
 # C9 : version fermee ou ouverte
@@ -167,6 +179,41 @@ for l in ("fr", "en"):
     ok(0 < len(b_) < 20000, f"E1 essaim-{l}.svg present et < 20 Ko ({len(b_)} octets)")
     ok(not re.search(rb"(?i)<script|<foreignobject|\son[a-z]+\s*=|href|@import|url\((?!#)|https?:(?!//www\.w3\.org/2000/svg)", b_), f"E2 essaim-{l}.svg autonome : 0 script, 0 lien, 0 ressource externe, 0 attribut on*")
     ok(b"prefers-reduced-motion:reduce" in b_, f"E2 essaim-{l}.svg : animation coupee en reduced-motion")
+# ---- v1.0.1f : controles de fond (consigne 1352) ----
+pr_ = open(os.path.join(S, "agents.txt"), "rb").read(); hp_ = hashlib.sha256(pr_).hexdigest()
+for f_ in ("agents.html", "fr/agents.html"):
+    ok(hp_ in pages[f_][1], f"F1 {f_} : empreinte affichee = sha256 de /agents.txt ({hp_[:16]}...)")
+    ok("shrincs.review (licence MIT)" in pages[f_][1] or "shrincs.review (MIT licence)" in pages[f_][1], f"F2 {f_} : attribution MIT visible")
+ok(b"shrincs.review (licence MIT)" in pr_ and not re.search(rb"(?i)alliance|partenaire|partner", pr_), "F2 agents.txt : attribution, jamais alliance ni partenaire")
+st_ = open(os.path.join(S, ".well-known", "security.txt"), encoding="utf-8").read()
+ok(all(k in st_ for k in ("Contact: " + GH + "/security/advisories/new", "Expires: ", "Preferred-Languages: fr, en", "Canonical: ", "Policy: ")), "F3 security.txt : Contact (signalement prive GitHub), Expires, langues, Canonical, Policy")
+ok(re.search(r"Expires: (\d{4}-\d\d-\d\d)", st_).group(1) > "2026-12-16", "F3 security.txt : date d'expiration future")
+txts_ = {f: visible(t) for f, (p, t) in pages.items()}; txts_["agents.txt"] = pr_.decode("utf-8")
+for f_, v_ in sorted(txts_.items()):
+    m_ = re.search(r"(?i)\bancr[ée]e?s?\b|\banchored\b|\b5\s*min|\bt[ée]l[ée]charg|\bdownload|chantiers sensibles|open source|\balliance\b|\bpartenaire|\bpartner", v_)
+    ok(not m_, f"F4 {f_} : aucun mot ou promesse interdits (ancré, 5 min, téléchargement, open source, alliance)" + (f" ({m_.group(0)})" if m_ else ""))
+for f_ in ("missions.html", "fr/missions.html"):
+    n_ = len(re.findall(r"mission\.md&amp;title=", pages[f_][1])); ok(n_ == 5, f"F5 {f_} : 5 missions, chacune vers le modele de ticket mission ({n_})")
+ok(not any("script" in x.lower() for x in os.listdir(S)), "F6 aucun fichier script publie")
+vt_ = os.path.join(S, "version.txt")
+vtt_ = open(vt_, encoding="utf-8").read() if os.path.isfile(vt_) else ""
+mv_ = re.search(r"^version: (\S+)$", vtt_, re.M); mm_ = re.search(r"^manifeste-sha256: ([0-9a-f]{64})$", vtt_, re.M)
+ok(bool(mv_ and mm_), "F7 /version.txt present (version et manifeste)")
+if mv_ and mm_:
+    pied_ = "· " + mv_.group(1) + " · " + mm_.group(1)[:8] + "</p></footer>"
+    sans_ = [f for f, (p, t) in pages.items() if pied_ not in t]
+    ok(not sans_, f"F7 pied de chaque page = « {pied_[2:-13]} » (version et 8 caracteres de /version.txt)" + "".join("\n      " + x for x in sans_))
+if mm_ and mv_:
+    l_ = []
+    for r_, _, fs_ in os.walk(S):
+        for x_ in fs_:
+            q_ = os.path.relpath(os.path.join(r_, x_), S).replace(os.sep, "/")
+            if q_ == "version.txt": continue
+            b_ = open(os.path.join(r_, x_), "rb").read()
+            if q_.endswith(".html"): b_ = b_.replace((" · " + mv_.group(1) + " · " + mm_.group(1)[:8] + "</p></footer>").encode("utf-8"), (" · " + mv_.group(1) + " · 00000000</p></footer>").encode("utf-8"))
+            l_.append((q_, hashlib.sha256(b_).hexdigest()))
+    m_ = "".join("%s  %s\n" % (h, q) for q, h in sorted(l_, key=lambda x: x[0].encode("utf-8")))
+    ok(hashlib.sha256(m_.encode("utf-8")).hexdigest() == mm_.group(1), f"F7 manifeste de /version.txt = manifeste recalcule ({mm_.group(1)[:8]}...)")
 # ---- controles dans Chrome ----
 JS_TEXTE = r"""()=>{const W=innerWidth,H=innerHeight,bad=[];
 const vis=e=>{const cs=getComputedStyle(e);const r=e.getBoundingClientRect();return cs.display!=='none'&&cs.visibility!=='hidden'&&r.width>0&&r.height>0};
@@ -228,8 +275,14 @@ CIBLES += ["/red#citadel", "/red#path", "/red#proof", "/red#compagnon", "/fr/rou
 CIBLES += ["/join#registration", "/fr/rejoindre#inscription"]
 CIBLES += ["/legal#" + a for a in ("publisher", "hosting", "terms", "privacy", "privacy-host", "rights", "ip")] + ["/fr/mentions#" + a for a in ("editeur", "hebergement", "conditions", "donnees", "donnees-hebergeur", "droits", "propriete")]
 CIBLES += ["/blue#swarm", "/fr/bleue#essaim"]
+CIBLES += ["/agents#" + a for a in ("prompt", "scope", "rules", "proof", "next")] + ["/fr/agents#" + a for a in ("phrase", "perimetre", "regles", "preuve", "ensuite")]
+CIBLES += ["/missions#" + a for a in ("verify", "translate", "phone", "headers", "accessibility")] + ["/fr/missions#" + a for a in ("verifier", "traduire", "telephone", "en-tetes", "accessibilite")]
+
 CIBLES += ["/blue#" + a for a in ("status", "ranking", "network", "stake", "timeline")] + ["/fr/bleue#" + a for a in ("etat", "classement", "reseau", "enjeu", "frise")]
 CIBLES += ["/join#from-blue", "/fr/rejoindre#from-blue"] + [f"{m}#from-{o}" for m in ("/legal", "/fr/mentions") for o in ("home", "red", "blue", "join", "business", "book")]
+if os.environ.get("BANC_PAGES"):  # consigne 1352 : banc rapide sur les seules pages modifiees (routes sans / initiale, separees par des virgules : Git Bash convertit les chemins)
+    _g = {"/" + x.strip().split("/Git/")[-1].strip("/") for x in os.environ["BANC_PAGES"].split(",") if x.strip()}; CIBLES = [c for c in CIBLES if c.split("#")[0] in _g]
+    lignes.append("INFO  banc rapide : " + str(len(CIBLES)) + " cibles sur les pages " + ",".join(sorted(_g)))
 with sync_playwright() as pw:
     ARGS = ["--disable-background-networking", "--renderer-process-limit=1", "--disable-gpu", "--js-flags=--max-old-space-size=192"]
     nav = None

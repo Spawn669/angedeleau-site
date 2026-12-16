@@ -12,7 +12,8 @@ labels: ["defaut-site"]
      Work on your local copy. Any active testing of angedeleau.com or its hosting provider is forbidden.
      Nothing is paid. No head start in the treasure hunt. -->
 
-1. **Empreinte du manifeste testé / Manifest fingerprint tested** (`MANIFESTE_SITE_V101E_OUVERT.sha256`) :
+1. **Version et manifeste lus dans /version.txt au moment du constat / Version and manifest read from /version.txt when you saw it** (https://www.angedeleau.com/version.txt) :
+   Le site évolue souvent : sur une version plus ancienne, revérifiez d'abord sur la version en cours. / The site changes often: on an older version, check again on the current one first.
 2. **Page, taille d'écran (L × H), navigateur / Page, screen size (W × H), browser** :
 3. **Étapes pour rejouer / Steps to replay** (minimales / minimal) :
 4. **Attendu / Expected** :
@@ -20,4 +21,5 @@ labels: ["defaut-site"]
 6. **Gravité annoncée / Claimed severity** : S2 moyenne / medium — S1 basse / low — et pourquoi / and why :
    (S3 = sécurité → signalement privé seulement / security → private report only)
 7. **Déjà dans `KNOWN_DEFECTS.md` ? / Already in `KNOWN_DEFECTS.md`?** (oui/non — yes/no) :
-8. **IA / AI** : une IA a-t-elle écrit ce signalement ? laquelle ? / did an AI write this report? which one? — Un humain l'envoie / A human sends it : oui / yes
+8. **Déclaration de l'agent / Agent declaration** — outil / tool : … · modèle / model : … · autonomie / autonomy : aucune / relu par un humain / autonome — none / human-reviewed / autonomous (aucune IA / no AI : écrire « aucune » / write "none")
+9. **Un humain l'envoie / A human sends it** : oui / yes
