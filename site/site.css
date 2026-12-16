@@ -115,6 +115,7 @@ h1{font-family:var(--titre);line-height:1.12;font-size:clamp(20px,1.6vw + 1.6vh,
 /* Etiquettes dans le lien (zone cliquable), placees sous chaque porte */
 .etiquette{position:absolute;top:calc(106.9% + 2.28px);left:calc(-58.06% - 4.32px);width:calc(212.9% + 8.52px);text-align:center;padding:.15rem .3rem;border-radius:6px;background:rgba(7,6,10,.75)}
 .hporte-b .etiquette{left:calc(-56.77% - 4.27px)}
+.hporte-r .etiquette{left:calc(-81.61% - 4.32px);width:calc(260% + 8.52px)}
 .et-titre{font-family:var(--titre);font-size:clamp(12px,2.1cqw,26px)}
 .et-r .et-titre{color:#ffb3a6}.et-b .et-titre{color:#b9dcff}
 .et-sous{font-size:clamp(11px,1.1cqw,13px);margin-top:2px}.et-r .et-sous{color:#f0cfc8}.et-b .et-sous{color:#cfe2f7}

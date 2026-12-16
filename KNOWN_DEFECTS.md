@@ -3,7 +3,7 @@
 Points already known in the frozen version 1.0.1. Most are deliberate choices. They are not new findings.
 Points déjà connus de la version figée 1.0.1. La plupart sont des choix volontaires. Ce ne sont pas des trouvailles nouvelles.
 
-Manifest / Manifeste : `MANIFESTE_SITE_V101C_OUVERT.sha256`, SHA-256 `a8ea73492b2cfbbcc85c266c935a0b169f0d9200632d676a86efdbac4846555a`
+Manifest / Manifeste : `MANIFESTE_SITE_V101D_OUVERT.sha256`, SHA-256 `7e187a4dd17186d01a63b34768b03b1bd528ac0cf6687e922be819aa9a6fb2c3`
 
 | Page | Point (FR) | Point (EN) | Status / État |
 |---|---|---|---|

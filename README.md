@@ -1,25 +1,27 @@
 # angedeleau-site
 
-**FR** · [English below](#english)
+**This repository holds the reference files of angedeleau.com, version 1.0.1**: a static site, no script, no cookie.
+**To become a Companion**: verify the site, then open an issue or a pull request. Security defects go privately through Security → Report a vulnerability. No money, never a key or password.
+[Français plus bas](#ce-que-contient-ce-dépôt) · [Full English version below](#english)
 
 ## Ce que contient ce dépôt
 Ce dépôt contient les fichiers de référence de la version 1.0.1 du site. Les sources du site **angedeleau.com** (L'Ange de l'Eau), figées : 16 pages HTML (français et anglais), une page 404, une feuille de style, deux images, une icône et le fichier `_headers` (en-têtes de sécurité, dont la politique CSP).
 Le site est statique : **aucun script, aucun formulaire, aucun cookie, aucune requête vers un autre site**. Il est en lecture seule.
 
-Ce dépôt contient la **version 1.0.1** du site. Empreinte SHA-256 de son manifeste (`MANIFESTE_SITE_V101C_OUVERT.sha256`) :
-`a8ea73492b2cfbbcc85c266c935a0b169f0d9200632d676a86efdbac4846555a`
+Ce dépôt contient la **version 1.0.1** du site. Empreinte SHA-256 de son manifeste (`MANIFESTE_SITE_V101D_OUVERT.sha256`) :
+`7e187a4dd17186d01a63b34768b03b1bd528ac0cf6687e922be819aa9a6fb2c3`
 
 | Chemin | Rôle |
 |---|---|
 | `site/` | les 22 fichiers publiés, tels quels |
-| `MANIFESTE_SITE_V101C_OUVERT.sha256` | l'empreinte SHA-256 de chacun de ces fichiers |
+| `MANIFESTE_SITE_V101D_OUVERT.sha256` | l'empreinte SHA-256 de chacun de ces fichiers |
 | `outils/banc_site_v101.py` | le banc : rend chaque page à 9 tailles d'écran, hors réseau |
-| `outils/verifier_site_v101c_ouvert.ps1` | le vérificateur statique (Windows PowerShell 5.1) |
+| `outils/verifier_site_v101d_ouvert.ps1` | le vérificateur statique (Windows PowerShell 5.1) |
 
 ## Comment le vérifier
 1. **Les empreintes.** Depuis le dossier `site/` :
-   - Linux ou macOS : `sha256sum -c ../MANIFESTE_SITE_V101C_OUVERT.sha256`
-   - Windows : `powershell -NoProfile -ExecutionPolicy Bypass -File outils\verifier_site_v101c_ouvert.ps1` (depuis la racine du dépôt). Il affiche l'empreinte du manifeste ; comparez-la à celle annoncée avec cette version.
+   - Linux ou macOS : `sha256sum -c ../MANIFESTE_SITE_V101D_OUVERT.sha256`
+   - Windows : `powershell -NoProfile -ExecutionPolicy Bypass -File outils\verifier_site_v101d_ouvert.ps1` (depuis la racine du dépôt). Il affiche l'empreinte du manifeste ; comparez-la à celle annoncée avec cette version.
 2. **Le banc** (rendu sans défilement, texte entier visible, 0 script, 0 violation CSP, liens valides) :
    `pip install playwright`, puis `python -m playwright install chromium`, puis
    `python -I outils/banc_site_v101.py site sortie.txt captures 375x667 ouvert` (une taille par lancement ; les 9 tailles du banc sont listées dans le script).
@@ -48,20 +50,20 @@ Tous droits réservés (décision 92) : lire, cloner localement pour vérifier e
 This repository contains the reference files of version 1.0.1 of the site. The source of the **angedeleau.com** website (The Angel of the Water), frozen: 16 HTML pages (French and English), a 404 page, one stylesheet, two images, an icon and the `_headers` file (security headers, including the CSP).
 The site is static: **no script, no form, no cookie, no request to any other site**. It is read-only.
 
-This repository holds **version 1.0.1** of the site. SHA-256 fingerprint of its manifest (`MANIFESTE_SITE_V101C_OUVERT.sha256`):
-`a8ea73492b2cfbbcc85c266c935a0b169f0d9200632d676a86efdbac4846555a`
+This repository holds **version 1.0.1** of the site. SHA-256 fingerprint of its manifest (`MANIFESTE_SITE_V101D_OUVERT.sha256`):
+`7e187a4dd17186d01a63b34768b03b1bd528ac0cf6687e922be819aa9a6fb2c3`
 
 | Path | Role |
 |---|---|
 | `site/` | the 22 published files, as they are |
-| `MANIFESTE_SITE_V101C_OUVERT.sha256` | the SHA-256 fingerprint of each of these files |
+| `MANIFESTE_SITE_V101D_OUVERT.sha256` | the SHA-256 fingerprint of each of these files |
 | `outils/banc_site_v101.py` | the test bench: renders every page at 9 screen sizes, offline |
-| `outils/verifier_site_v101c_ouvert.ps1` | the static checker (Windows PowerShell 5.1) |
+| `outils/verifier_site_v101d_ouvert.ps1` | the static checker (Windows PowerShell 5.1) |
 
 ### How to verify it
 1. **Fingerprints.** From the `site/` folder:
-   - Linux or macOS: `sha256sum -c ../MANIFESTE_SITE_V101C_OUVERT.sha256`
-   - Windows: `powershell -NoProfile -ExecutionPolicy Bypass -File outils\verifier_site_v101c_ouvert.ps1` (from the repository root). It prints the manifest's fingerprint; compare it with the one announced with this version.
+   - Linux or macOS: `sha256sum -c ../MANIFESTE_SITE_V101D_OUVERT.sha256`
+   - Windows: `powershell -NoProfile -ExecutionPolicy Bypass -File outils\verifier_site_v101d_ouvert.ps1` (from the repository root). It prints the manifest's fingerprint; compare it with the one announced with this version.
 2. **The bench** (no scrolling, all text visible, 0 script, 0 CSP violation, valid links):
    `pip install playwright`, then `python -m playwright install chromium`, then
    `python -I outils/banc_site_v101.py site output.txt captures 375x667 ouvert` (one size per run; the bench's 9 sizes are listed in the script).
