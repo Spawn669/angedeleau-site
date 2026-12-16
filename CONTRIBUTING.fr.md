@@ -2,7 +2,7 @@
 
 [English: `CONTRIBUTING.md`]
 
-Merci d'aider à garder le site propre. Lisez d'abord `SECURITY.fr.md`. **Rien n'est payé, et contribuer ne donne aucune avance dans la chasse au trésor du livre.**
+Merci d'aider à garder le site propre. Lisez d'abord `CHARTE_COMPAGNONS.fr.md` (une page) et `SECURITY.fr.md`. **Objectif de réponse : une première réponse sous 72 heures ouvrées** (un objectif, pas une garantie). **Rien n'est payé, et contribuer ne donne aucune avance dans la chasse au trésor du livre.**
 
 ## La règle
 **Travaillez sur votre copie locale seulement.** Tout test actif contre angedeleau.com, son hébergeur ou tout autre système est interdit : pas de scanner, pas de fuzzing, pas de test de charge, pas de tentative d'intrusion. Lire le site dans un navigateur, comme tout visiteur, reste permis. Un signalement obtenu en testant un système en ligne est refusé.
@@ -15,7 +15,7 @@ Merci d'aider à garder le site propre. Lisez d'abord `SECURITY.fr.md`. **Rien n
 En cas de doute, choisissez le signalement privé. Une pull request est bienvenue pour montrer un correctif, mais les fichiers publiés sont reconstruits et revérifiés par le projet : votre pull request peut être fermée une fois le correctif appliqué autrement. Votre contribution compte quand même.
 
 ## Ce qui compte comme défaut
-Un défaut compte seulement s'il **se rejoue sur la version figée** : les fichiers de `site/`, dont les empreintes sont dans `MANIFESTE_SITE_V101_OUVERT.sha256`. Votre ticket donne :
+Un défaut compte seulement s'il **se rejoue sur la version figée** : les fichiers de `site/`, dont les empreintes sont dans `MANIFESTE_SITE_V101E_OUVERT.sha256`. Votre ticket donne :
 1. l'empreinte du manifeste testé ;
 2. la page, la taille d'écran (largeur × hauteur) et le navigateur ;
 3. les étapes minimales pour le rejouer ;

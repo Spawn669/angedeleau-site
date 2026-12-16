@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="L’essaim GitHub">
+<style>.c{animation:b 4s ease-in-out infinite;transform-origin:300px 300px}@keyframes b{50%{transform:scale(1.04);opacity:.85}}@media (prefers-reduced-motion:reduce){.c{animation:none}}text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#e9eef7}</style>
+<defs><radialGradient id="f" cx="50%" cy="47%" r="60%"><stop offset="0" stop-color="#0f1a36"/><stop offset="1" stop-color="#060a15"/></radialGradient></defs>
+<rect width="600" height="600" fill="url(#f)"/>
+<circle cx="300" cy="300" r="260.0" fill="none" stroke="#1c2742" stroke-width="1.5"/>
+<circle cx="300" cy="300" r="161.2" fill="none" stroke="#1c2742" stroke-width="1.5"/>
+<circle cx="300" cy="300" r="83.2" fill="none" stroke="#1c2742" stroke-width="1.5"/>
+<g class="c"><polygon points="300.0,229.8 345.7,254.3 370.2,300.0 345.7,345.7 300.0,370.2 254.3,345.7 229.8,300.0 254.3,254.3" fill="none" stroke="#e8b64a" stroke-opacity="0.35" stroke-width="2"/><polygon points="300.0,238.9 339.7,260.3 361.1,300.0 339.7,339.7 300.0,361.1 260.3,339.7 238.9,300.0 260.3,260.3" fill="none" stroke="#e8b64a" stroke-opacity="0.45" stroke-width="2"/><polygon points="300.0,248.1 333.8,266.2 351.9,300.0 333.8,333.8 300.0,351.9 266.2,333.8 248.1,300.0 266.2,266.2" fill="none" stroke="#e8b64a" stroke-opacity="0.55" stroke-width="2"/><polygon points="300.0,257.2 327.9,272.1 342.8,300.0 327.9,327.9 300.0,342.8 272.1,327.9 257.2,300.0 272.1,272.1" fill="none" stroke="#e8b64a" stroke-opacity="0.65" stroke-width="2"/><polygon points="300.0,266.3 321.9,278.1 333.7,300.0 321.9,321.9 300.0,333.7 278.1,321.9 266.3,300.0 278.1,278.1" fill="none" stroke="#e8b64a" stroke-opacity="0.75" stroke-width="2"/><polygon points="300.0,275.4 316.0,284.0 324.6,300.0 316.0,316.0 300.0,324.6 284.0,316.0 275.4,300.0 284.0,284.0" fill="none" stroke="#e8b64a" stroke-opacity="0.85" stroke-width="2"/></g>
+<circle cx="300" cy="300" r="52.0" fill="#0b1326"/>
+<text x="300" y="334" text-anchor="middle" font-size="96" font-weight="700">0</text>
+</svg>

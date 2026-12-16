@@ -2,7 +2,7 @@
 
 [Français : `CONTRIBUTING.fr.md`]
 
-Thank you for helping keep the site clean. Read `SECURITY.md` first. **Nothing is paid, and contributing gives no head start in the book's treasure hunt.**
+Thank you for helping keep the site clean. Read `CHARTE_COMPAGNONS.md` (one page) and `SECURITY.md` first. **Reply target: a first reply within 72 working hours** (a target, not a guarantee). **Nothing is paid, and contributing gives no head start in the book's treasure hunt.**
 
 ## The rule
 **Work on your local copy only.** Any active testing of angedeleau.com, its hosting provider or any other system is forbidden: no scanner, no fuzzing, no load test, no intrusion attempt. Reading the site in a browser, like any visitor, is fine. A report obtained by probing a live system is refused.
@@ -15,7 +15,7 @@ Thank you for helping keep the site clean. Read `SECURITY.md` first. **Nothing i
 If in doubt, choose the private report. Pull requests are welcome to show a fix, but the published files are rebuilt and re-checked by the project: your pull request may be closed once the fix is applied another way. Your contribution still counts.
 
 ## What counts as a defect
-A defect counts only if it **replays on the frozen version**: the files in `site/`, whose fingerprints are in `MANIFESTE_SITE_V101_OUVERT.sha256`. Your issue gives:
+A defect counts only if it **replays on the frozen version**: the files in `site/`, whose fingerprints are in `MANIFESTE_SITE_V101E_OUVERT.sha256`. Your issue gives:
 1. the manifest fingerprint you tested;
 2. the page, the screen size (width × height) and the browser;
 3. the minimal steps to replay it;

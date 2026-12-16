@@ -345,3 +345,15 @@ h1{font-family:var(--titre);line-height:1.12;font-size:clamp(20px,1.6vw + 1.6vh,
 /* v1.0.1 apres banc : tete sur une ligne entre 701 et 860 px ; porte rouge (4 ecrans, fleches seules) sur ecran tres bas */
 @media (min-width:701px) and (max-width:860px){.nav{column-gap:14px}}
 @media (max-height:480px){.t-rouge .tete-bleue{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:14px}.vue .etapes{font-size:12px}.vue .etapes li{grid-template-columns:1.2em minmax(0,11em) auto minmax(0,1fr)}.vue .etapes p{font-size:11px;line-height:1.2}.t-rouge .vue{gap:3px}}
+
+/* v1.0.1e (consignes 0923, 0857 ; décision 111) : l'essaim des arrivants en 1re vue bleue ; image SVG faite par script ; aucun script dans la page */
+.essaim{width:min(100%,30vh);height:auto;aspect-ratio:1;border-radius:50%;border:1px solid #23508f;background:#060a15}
+.essaim-l{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px}
+.pt{white-space:nowrap}.pt::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px;background:#aab}
+.p-ticket::before{background:#ef8a5f}.p-prop::before{background:#19c39a}.p-copie::before{background:#3fa7d6}.p-etoile::before{background:#e8b64a}.p-suivi::before{background:#9b8cff}
+@media (max-height:480px){.essaim{width:min(100%,26vh)}}
+/* banc 16/12 10:30 (375x667 : porte bleue 730 px > 667) : 6 pastilles sur une ligne et image plus petite, telephone seulement */
+@media (max-width:700px) and (max-height:900px){.essaim{width:min(100%,22vh)}}
+@media (max-width:420px){.t-bleue .points{gap:4px}.t-bleue .points a{padding:0 6px}}
+/* banc 16/12 11:02 (ecrans de 375 a 640 px de haut : 9 a 52 px de trop) : image a 20 % de la hauteur sous 700 px */
+@media (max-height:700px){.essaim{width:min(100%,20vh)}}

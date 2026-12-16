@@ -12,7 +12,7 @@ labels: ["defaut-site"]
      Work on your local copy. Any active testing of angedeleau.com or its hosting provider is forbidden.
      Nothing is paid. No head start in the treasure hunt. -->
 
-1. **Empreinte du manifeste testé / Manifest fingerprint tested** (`MANIFESTE_SITE_V101_OUVERT.sha256`) :
+1. **Empreinte du manifeste testé / Manifest fingerprint tested** (`MANIFESTE_SITE_V101E_OUVERT.sha256`) :
 2. **Page, taille d'écran (L × H), navigateur / Page, screen size (W × H), browser** :
 3. **Étapes pour rejouer / Steps to replay** (minimales / minimal) :
 4. **Attendu / Expected** :
