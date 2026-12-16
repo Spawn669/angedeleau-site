@@ -43,7 +43,7 @@ padding:clamp(8px,1.6vh,16px) clamp(12px,1.6vw,22px) clamp(5px,1vh,10px);backgro
 .ej-t{font-weight:600;font-size:clamp(13px,1.6vw,17px);color:var(--ink);margin-top:.4em;font-variant-numeric:tabular-nums}
 .ej-b{color:var(--mute);font-size:clamp(11px,1.5vh,13px);margin-top:.15em;font-variant-numeric:tabular-nums}
 .ej-h{opacity:var(--ok,0)}
-.ej-h::before{counter-reset:h var(--h) mm var(--mm);content:counter(h,decimal-leading-zero) " h " counter(mm,decimal-leading-zero)}
+.ej-h::before{counter-reset:h var(--h) mm var(--mm);content:counter(h,decimal-leading-zero) var(--sep," h ") counter(mm,decimal-leading-zero)}
 .ej-hf{display:none}
 .ej-bn::after{counter-reset:bk var(--bk);content:"980" counter(bk)}
 .ej-bl-b{animation:ej-app .4s both;animation-delay:0.93s}
@@ -336,3 +336,4 @@ padding:clamp(8px,1.6vh,16px) clamp(12px,1.6vw,22px) clamp(5px,1vh,10px);backgro
 .ej-oct3{animation-delay:0s;animation-name:ej-o3}@keyframes ej-o3{0%{opacity:0}62.729%{opacity:0.65}100%{opacity:0.65}}
 .ej-oct4{animation-delay:0s;animation-name:ej-o4}@keyframes ej-o4{0%{opacity:0}71.091%{opacity:0.75}100%{opacity:0.75}}
 .ej-oct5{animation-delay:0s;animation-name:ej-o5}@keyframes ej-o5{0%{opacity:0}86.621%{opacity:0.85}100%{opacity:0.85}}
+:lang(en) .ej-h{--sep:":"}

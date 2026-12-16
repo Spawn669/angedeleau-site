@@ -1,3 +1,5 @@
+# verifier_site_v111_ouvert.ps1 -- version 1.1.1 (16/12/2026) : page de l Ange epuree (home, fr/accueil), horloge anglaise de l accueil ; memes regles que la v1.1.0, CSP INCHANGEE.
+# En-tete v1.1.0 :
 # verifier_site_v110_ouvert.ps1 -- verificateur statique du site angedeleau.com, version 1.1.0 (16/12/2026, site en 4 pages), derive de verifier_site_v101f_ouvert.ps1 :
 # + pages /sphere et /fr/sphere, feuilles c4.css et essaim.css, case pause (checkbox, CSS seul) sur l accueil (memes regles que site.css) ; liens deja permis en v1.0.1f ajoutes aux pages en 4 pages ; CSP INCHANGEE.
 # En-tete v1.0.1f :
@@ -10,7 +12,7 @@
 # Verifie le dossier site/ du depot angedeleau-site. Usage public : depuis la racine du depot, apres git clone.
 #   powershell -NoProfile -ExecutionPolicy Bypass -File outils\verifier_site_v101f_ouvert.ps1   (depuis la racine du depot angedeleau-site)
 # Aucun argument. Lecture seule : n'ecrit rien, n'envoie rien, ne lit aucun secret. PS 5.1, sans dependance.
-# VERT seulement si : l'empreinte du manifeste MANIFESTE_SITE_V110_OUVERT.sha256 est celle calculee d'avance ; 31 lignes dans l'ordre, LF, ASCII ;
+# VERT seulement si : l'empreinte du manifeste MANIFESTE_SITE_V111_OUVERT.sha256 est celle calculee d'avance ; 31 lignes dans l'ordre, LF, ASCII ;
 # table d'empreintes remplie et egale au manifeste ; le dossier contient exactement ces 31 fichiers (rien de cache, systeme, lien ou en
 # trop ; sous-dossiers : fr et .well-known) ; chaque empreinte est egale ; _headers sans BOM ni CR, un seul bloc /*, CSP identique a site_ecran3 ;
 # 0 script, 0 attribut style ni on*, 0 data URI, 0 formulaire ; liens internes (page + ancre) valides ; liens externes limites a la liste
@@ -19,46 +21,46 @@
 # Le rendu "un ecran sans defilement, texte entier visible" est verifie par le banc dynamique banc du PC (9 tailles, debordement interne et chevauchements), hors de ce script.
 if ($args.Count -gt 0) { Write-Output 'ROUGE : aucun argument permis'; exit 2 }
 $envoi = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\site'))
-$manif = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\MANIFESTE_SITE_V110_OUVERT.sha256'))
-$attenduManif = '8bfce50c32936f3195149893f3998bb0c961dec93346c2d7eff2173cc078c328'
+$manif = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\MANIFESTE_SITE_V111_OUVERT.sha256'))
+$attenduManif = '44aad1aa97fad222a27af2a038217b56767e6e072932aa6130cc091aed55e8f9'
 $marqueur = '<SHA256_A_REMPLIR>'
 # Table d'empreintes (Get-FileHash, 15/12/2026, apres le banc des 9 tailles a 0 ROUGE). L'ordre est celui du manifeste.
 $table = [ordered]@{
-  'index.html'              = '98355ba96b700da6bcb83da5157bffaf9483fdf5550aa7e2e92f998ef19b9de5'
-  'home.html'               = 'bf47b0b54bef523994524fe3308ca7281038afd0aa87a588967eb3e205c6de55'
-  'red.html'                = 'cf549d853fd09a145977d400e240821a13030b2cd4846d137a46faea973f0204'
-  'blue.html'               = '3f047e254dd39bc4e8d772678ea9675e9b22bdafe84563139ee27e9ad3d1ea06'
-  'join.html'               = '135ec27299c1498b5071bcf4b224331397c4e0a7c5c13709c9d9f76719a9938f'
-  'business.html'           = '612221169b7c4c15c256df3c22a1a9bba6d3d5c193e70c8e3f53a3e990a55515'
-  'book.html'               = '4791b442936ec3bf0e0f8c59c25708918c33791040a896661401e53befc2c760'
-  'legal.html'              = 'd31a1c74a83b77ed9c4f908c3852fdfc9fe9088159d12e448c2916098cfdd77e'
-  '404.html'                = 'f02f1f98ce01b189af5070c00b76723b1bb455f41e27ec34580763099db3cede'
-  'fr.html'                 = 'd25d043f218488bfb475c73b81b35e7d4feeab46eaa085666c6485f102f5c84d'
-  'fr/accueil.html'         = '3ca42fe2656ba2c7378d0e3b6b6ce749d84f5917318e676e4c5dc1944bc3f0f0'
-  'fr/rouge.html'           = '71217feb8a7dbdcbcbdccbf654897f71b92b6b835b3a4ba7e6b4fe6895665b47'
-  'fr/bleue.html'           = '71655d575f4ef7935206ae33e0bfb2d792b4420eca8d3ee891314cca9ab60270'
-  'fr/rejoindre.html'       = 'fae347d0731534ccbb4d67379a11f0e896ad894af99b195f53f87fccd81b352a'
-  'fr/entreprise.html'      = '09e054fd2079c535239066b618b3626d709371027aca469c8361439e75c4e9ba'
-  'fr/livre.html'           = '8080eaf497f9213a86eb2e14a733920f958a46cd96c11c718290002a646042b4'
-  'fr/mentions.html'        = 'b08d3c2b8503a9426193753136abe0bda423ce16a7a1ec8940cea570b14d5b13'
-  'site.css'                = '91aef17453a91611f317fe2f0d8f626aacad8faec0cedf898d5404f234d626a2'
+  'index.html'              = 'bad27a5f6e08e4391c900e6f04dacd9a0e10b8acf2fa286a5df8860426df2e9a'
+  'home.html'               = '4d91a7b58e60153108e1cee4368505b3137cdff1384f13efa4c54a6659170f27'
+  'red.html'                = 'bca0bad2c7178627f06e95d4567b5f78e70026d43e9a5e4ab9805387b57da4c1'
+  'blue.html'               = '29ef20c40bf544a8e53b61ac383ba632240cb769efe96a186aa9a2671c007580'
+  'join.html'               = 'da3e4886d5e1fd5f61081bbb95df712deaee5b83b3d2141f5c21859ac9b4f708'
+  'business.html'           = '76389f0888aca7062ceaa5a1c76e61fa8985dcc1641e8eab64e8c7211bd63f1a'
+  'book.html'               = '7088565c672edafc62c5bbe8a645550e457af131b996a4df4548648373839ef8'
+  'legal.html'              = 'a1d98f8396b8511612a2d9025bcfddbc659677a4bacb260b7f23b617511107ac'
+  '404.html'                = 'cb2fd8dec02b580393dced9bf5547aa7d7be188a68e5fdd26e72e80ee87ba742'
+  'fr.html'                 = '1d81a4e292164180bb20a980da575f72cc1a21436c59639e76f158ad34be822b'
+  'fr/accueil.html'         = 'e2674927639d1e336625bca45b2b5001be67a2b909921e4d94fc1ce6d001f5bb'
+  'fr/rouge.html'           = '6014a08e25f85f819f8b8903a9be790469c86c3216cad3d842a04369fc9bd523'
+  'fr/bleue.html'           = 'a2df1158ffb565e5099ef8b0e74bb5fbe6ad22a6c5543ca7375c6af60aaab220'
+  'fr/rejoindre.html'       = '8c414f5ebb5ff8d05a6fb46ed0b6a5ce787ab46af304e8abd0d37502f5d827c6'
+  'fr/entreprise.html'      = '0391244f5986cc5a76b2d1518fdb15979ff41811a4388f9655012495cd118e30'
+  'fr/livre.html'           = '7cab125b284a69e70e7e7d9969a1d2dc09e2d7e97588605a9e6b07f06cec859b'
+  'fr/mentions.html'        = '7dc415f9f72fe085a59ed27b37d05e1a350175315fb3e0d166233f6879f5339a'
+  'site.css'                = '1c0b3856a63c9ba8e1568e20e2dee79d12c9d769505a35fb5f9b68a92412c83d'
   '_headers'                = '79da465a13eeec438bf8bdc9412252b1b90bfc5a08fa60939c9e5f810a75edb3'
   'favicon.svg'             = '99e2f0b139cea1f758c540fadde6abe40ec06fdb022b1e69e76a92dc45b6dd89'
   'ange-640.webp'           = '04a35cdc96fffd0cfe61c16f6b0dbd655929fced5ab904af245ee32ec7a633db'
   'ange-1200.webp'          = 'f6a6a1049b3b055b5e23571cf546cf74abad4d336d4e55c382e0a82db94b16ca'
   'essaim-fr.svg'           = '9fd2c63722c0c091787e7fc138cc79a692f0a9463cf4822f9008244a6721d6a0'
   'essaim-en.svg'           = '9a0d96fc9e7d006d789f8c02b99ec0c3d828e64db9f1fc76711f55ad7965f58a'
-  'agents.html'             = 'd93d2987d8d2e9f6006a03c9ecc6fd9febed2c3008cf1fd668316d9c23d2ccaf'
-  'fr/agents.html'          = '2b4f2141ffe44e1f7540a466c94b08cb9305669de79388efcedd0f8d0c96889d'
-  'missions.html'           = '92e63b1a8e9d4a392d2a6b6076584f19cb245a82050bbf01b30e1dba7acee2b3'
-  'fr/missions.html'        = 'c82fe54a53d51e802917c0b247dcca8738984552ed57559387a6ec35e69dba65'
+  'agents.html'             = 'bc9a50b64ead6c7d324b9c6e8b6986a4723ead5bf0b937fdd718584ba01918e3'
+  'fr/agents.html'          = '6e090a3500cc9663ef73d5b1003cde80537373a9e1a02d2438d7c3986123fcff'
+  'missions.html'           = '8fafa2574e50fc5f90cd26a6cb66862126780140c13b57ab54de48006fa0ca65'
+  'fr/missions.html'        = 'd2841507c05a6be5920d4df5ae930541463f7fd2d45ee96a7c5b3c61d181edcd'
   'agents.txt'              = 'e4e7aeb09926c2459b7a5d758111a08342d2c7b1581e1c56e6f5310804c31db2'
   '.well-known/security.txt' = 'b74d39901b394bf6e7e64ebed47d1cec7e6c2c41f166e9dea44a4695d31a8252'
   'c4.css'                  = '8f60b1abf280b814285080bc6f94070c0a107c55788230dd2140253db693f696'
-  'essaim.css'              = 'ee888bdb89d5376224714c1513f07926eb6d485726bd5ee6cbdb050eda739120'
-  'sphere.html'             = 'd776c963f7008b6f913444db22a72ac8680e9837a7fe9e734c3d560d2d933055'
-  'fr/sphere.html'          = '95c41c76f57f42b391f843c4a2508563a84090479d723780c812a58bbaea4be3'
-  'version.txt'             = 'b68bfbe2006b0ada19efdaadf67b6e71c75d0bfafec950674f37df12ae9c0875'
+  'essaim.css'              = 'a4b30b4a5c2755c31f8dd5e4fea238149d8433ae9cbfca5c1f7a0536967636fa'
+  'sphere.html'             = '9d131652dfaa82f772e18f5d304a1e8da37c1a2ac2f3a5bb61c40da8baed23b9'
+  'fr/sphere.html'          = '275c5a7f96c43f578b783e48410cdcf1667ab2a334ba7a7e42d1fec8dc2ac12d'
+  'version.txt'             = 'f93124f84f0d2a2124504d6ebcd0971978c4ad19f5caf472980a78bf594c3693'
 }
 $sousDossiers = @('fr', '.well-known')
 $cspLigne = "  Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
@@ -100,15 +102,15 @@ $cachesPermisC4 = @('.c4-q>summary::-webkit-details-marker', 'summary::-webkit-d
 $cachesPermisEs = @('.ej-hf', '.ej-fil', '.ej-sous', '.ej-lg,.ej-sous', '.ej-ev .v', '.ej-pl,.ej-bar')
 $defauts = New-Object System.Collections.ArrayList
 
-if (-not (Test-Path -LiteralPath $manif -PathType Leaf)) { Write-Output 'ROUGE : MANIFESTE_SITE_V110_OUVERT.sha256 absent'; exit 1 }
+if (-not (Test-Path -LiteralPath $manif -PathType Leaf)) { Write-Output 'ROUGE : MANIFESTE_SITE_V111_OUVERT.sha256 absent'; exit 1 }
 if (-not (Test-Path -LiteralPath $envoi -PathType Container)) { Write-Output 'ROUGE : dossier site absent'; exit 1 }
 if ($attenduManif -ceq $marqueur) { [void]$defauts.Add('empreinte attendue du manifeste non remplie') }
 foreach ($k in $table.Keys) { if ($table[$k] -ceq $marqueur) { [void]$defauts.Add('table d empreintes non remplie : ' + $k) } }
 
 # Manifeste : empreinte, format, ordre, accord avec la table
 $hm = (Get-FileHash -LiteralPath $manif -Algorithm SHA256).Hash.ToLowerInvariant()
-Write-Output ('SHA-256 de la liste canonique des 35 fichiers (MANIFESTE_SITE_V110_OUVERT.sha256) : ' + $hm)
-$mtxt = Join-Path (Split-Path $manif) 'MANIFESTE_SITE_V110_OUVERT_AUDIT.txt'
+Write-Output ('SHA-256 de la liste canonique des 35 fichiers (MANIFESTE_SITE_V111_OUVERT.sha256) : ' + $hm)
+$mtxt = Join-Path (Split-Path $manif) 'MANIFESTE_SITE_V111_OUVERT_AUDIT.txt'
 if (Test-Path -LiteralPath $mtxt -PathType Leaf) { Write-Output ('SHA-256 du fichier MANIFESTE.txt complet (copie d audit) : ' + (Get-FileHash -LiteralPath $mtxt -Algorithm SHA256).Hash.ToLowerInvariant()) }
 if ($hm -ne $attenduManif) { [void]$defauts.Add('le manifeste differe de celui calcule d avance') }
 $octets = [IO.File]::ReadAllBytes($manif)
