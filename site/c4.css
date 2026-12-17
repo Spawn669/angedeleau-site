@@ -173,3 +173,26 @@ summary{width:44px;height:44px;min-width:44px;min-height:44px}
 .c4-p3 .c4-acc{padding:0 46px}
 .c4-p3 .c4-q:not([open])>summary{position:absolute;top:0;right:0}
 }
+
+/* v1.2 : page « Participer » en 3 clics, gros boutons (Claude, 16/12/2026) */
+.c4-ias{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.8vw,22px);width:min(100%,920px)}
+.c4-ia{display:grid;place-content:center;justify-items:center;gap:.35em;min-height:clamp(96px,22vh,200px);padding:.6em;border-radius:24px;text-decoration:none;color:#1a1206;background:linear-gradient(180deg,var(--or2),#c99a3e);box-shadow:0 0 0 1px #7d5e22 inset,0 10px 34px rgba(226,184,92,.28);transition:transform .15s ease,filter .15s ease}
+.c4-ia b{font:700 clamp(22px,4.2vh,38px) var(--titre);letter-spacing:.03em;line-height:1.05}
+.c4-ia small{font:600 clamp(13px,1.9vh,16px) var(--sans);opacity:.8}
+.c4-ia:hover,.c4-ia:focus{color:#1a1206;filter:brightness(1.08);transform:translateY(-2px)}
+.c4-ia-v{background:var(--nuit2);color:var(--or2);box-shadow:0 0 0 1px var(--or) inset}
+.c4-ia-v:hover,.c4-ia-v:focus{color:var(--or2)}
+.c4-p5 .c4-accroche{max-width:34em}
+@media (max-width:720px){
+.c4-ias{grid-template-columns:1fr;gap:10px;width:100%}
+.c4-ia{min-height:clamp(64px,13vh,110px);grid-auto-flow:row}
+.c4-ia b{font-size:clamp(20px,3.4vh,28px)}
+.c4-p5 .c4-corps{gap:10px}
+}
+@media (max-height:520px){
+.c4-ias{grid-template-columns:repeat(3,minmax(0,1fr))}
+.c4-ia{min-height:64px}
+.c4-ia b{font-size:20px}
+}
+/* v1.2.0 (PC) : titres des gros boutons sans debordement interne */
+.c4-ia b{line-height:1.15}

@@ -337,3 +337,16 @@ padding:clamp(8px,1.6vh,16px) clamp(12px,1.6vw,22px) clamp(5px,1vh,10px);backgro
 .ej-oct4{animation-delay:0s;animation-name:ej-o4}@keyframes ej-o4{0%{opacity:0}71.091%{opacity:0.75}100%{opacity:0.75}}
 .ej-oct5{animation-delay:0s;animation-name:ej-o5}@keyframes ej-o5{0%{opacity:0}86.621%{opacity:0.85}100%{opacity:0.85}}
 :lang(en) .ej-h{--sep:":"}
+/* v1.2.1 (consignes 1331, 1332, 1335, 1452, 1459) : arrivee « Don't trust, verify. » en CSS seul, 2,5 s au plus ; « Passer » est le premier arret du clavier (Entree) puis sort de la tabulation quand l'intro s'efface ; un clic n'importe ou la passe ; coupee si le navigateur demande moins d'animations ; jamais rejouee par un lien interne, qui porte une ancre ; l'accroche devient le titre ; la note passe derriere « ? » */
+.intro{position:fixed;inset:0;z-index:1000;animation:intro-out .5s ease 2s forwards}
+.intro-f{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000;color:#fff;text-decoration:none}
+.intro-t{font-size:clamp(28px,7vw,72px);font-weight:700;letter-spacing:.01em;text-align:center;padding:0 16px 88px;opacity:0;animation:intro-in 1s ease .2s forwards}
+.intro-p{position:absolute;z-index:1;left:50%;top:calc(50% + clamp(28px,7vw,72px));transform:translateX(-50%);display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #555;border-radius:999px;font-size:13px;color:#bbb;background:#000;text-decoration:none}
+.intro-p:focus-visible{outline:2px solid #fff;outline-offset:3px;color:#fff}
+@keyframes intro-in{to{opacity:1}}
+@keyframes intro-out{99%{opacity:0;transform:none}100%{opacity:0;transform:scale(0);visibility:hidden}}
+:root:has(:target) .intro{display:none}
+@media (prefers-reduced-motion:reduce){.intro{display:none}}
+.ej-tl h1{font-variant:normal;letter-spacing:0}
+.ej-dev{display:block;font-style:italic;font-weight:400;color:var(--or2,#e8c27a);font-size:.8em;margin-top:.2em}
+.ej-q{margin-left:auto}

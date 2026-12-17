@@ -15,7 +15,7 @@ Merci d'aider à garder le site propre. Lisez d'abord `CHARTE_COMPAGNONS.fr.md` 
 En cas de doute, choisissez le signalement privé. Une pull request est bienvenue pour montrer un correctif, mais les fichiers publiés sont reconstruits et revérifiés par le projet : votre pull request peut être fermée une fois le correctif appliqué autrement. Votre contribution compte quand même.
 
 ## Ce qui compte comme défaut
-Un défaut compte seulement s'il **se rejoue sur la version figée** : les fichiers de `site/`, dont les empreintes sont dans `MANIFESTE_SITE_V101E_OUVERT.sha256`. Votre ticket donne :
+Un défaut compte seulement s'il **se rejoue sur la version figée** : les fichiers de `site/`, dont les empreintes sont dans `MANIFESTE_SITE_V121_OUVERT.sha256`. Votre ticket donne :
 1. l'empreinte du manifeste testé ;
 2. la page, la taille d'écran (largeur × hauteur) et le navigateur ;
 3. les étapes minimales pour le rejouer ;
