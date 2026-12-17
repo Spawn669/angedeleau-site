@@ -1,6 +1,6 @@
 ---
 name: "Mission (première contribution) / Mission (first contribution)"
-about: "Une des 5 premières missions de la page /missions, durée indicative : moins de 30 min. Jamais de défaut de sécurité ici. / One of the 5 first missions of the /missions page, indicative time: under 30 min. Never a security defect here."
+about: "Réponse à une mission de /missions (moins de 30 min). Jamais de sécurité ici. / Answer to a mission from /missions (under 30 min). Never a security defect here."
 title: "Mission ? : "
 labels: ["mission"]
 ---

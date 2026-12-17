@@ -1,7 +1,7 @@
 /* c4.css : feuille des pages « essaim », « cle » et « sphere » du site en 4 pages (v1.1, brouillon de Claude, 16/12/2026).
    Codes repris de l'ancien site : bleu nuit, or, capitales gravees, pilules dorees, voutes.
    0 script, 0 ressource distante, 0 police distante. Un ecran par page (100dvh). Aucune police sous 11 px. Animations coupees en prefers-reduced-motion. */
-@property --n{syntax:'<integer>';initial-value:0;inherits:true}
+
 :root{--nuit:#10151d;--nuit2:#161d28;--bord:rgba(201,154,62,.28);--or:#e2b85c;--or2:#f4d98e;--texte:#efe6d2;--doux:#cdbf9f;
 --titre:"Cinzel","Trajan Pro","Palatino Linotype",Palatino,Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:"JetBrains Mono",Consolas,"Courier New",monospace}
 *{box-sizing:border-box}
@@ -29,12 +29,12 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--or2);outline-offse
 .c4-essaim{height:100%;max-height:100%;max-width:100%;aspect-ratio:1}
 .c4-centre{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-content:center;justify-items:center;gap:.15em;pointer-events:none}
 .c4-b{width:clamp(20px,4.2vh,36px);height:auto}
-.c4-compte{--n:188;font-family:var(--titre);font-weight:700;font-size:clamp(26px,6.6vh,60px);line-height:1;color:var(--texte);animation:c4-monte 30s ease-out infinite}
-.c4-compte::after{counter-reset:n var(--n);content:counter(n)}
-@keyframes c4-monte{0%{--n:0}80%,100%{--n:188}}
+
+
+
 .c4-centre small{color:var(--doux);font-size:clamp(11px,1.5vh,13px)}
-.c4-anneau{stroke-dasharray:1;stroke-dashoffset:0;animation:c4-trace 30s ease-out infinite}
-@keyframes c4-trace{0%{stroke-dashoffset:1}80%,100%{stroke-dashoffset:0}}
+
+
 .c4-noeud text{font:600 17px var(--sans);fill:var(--texte);text-anchor:middle}
 .c4-lien{stroke:rgba(205,191,159,.22);stroke-width:1.2;fill:none}
 .c4-pied1{display:grid;justify-items:center;gap:clamp(4px,1.1vh,10px)}
@@ -196,3 +196,55 @@ summary{width:44px;height:44px;min-width:44px;min-height:44px}
 }
 /* v1.2.0 (PC) : titres des gros boutons sans debordement interne */
 .c4-ia b{line-height:1.15}
+
+/* v1.2.2 (consigne 1802) : le « ? » devient « × » quand il est ouvert (CSS seul) ; propriete personnalisee --n et ses animations (regles mortes) retirees (consigne 1800) */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.q-x{display:none}
+details[open]>summary .q-o{display:none}
+details[open]>summary .q-x{display:inline}
+/* v1.2.2 bloc commun (consignes 1810_B, 1813, 1815, 1835_B, 1836, 1836_B, 1843, 1843_C, 1844) : un seul fond pour tout le site, meme en-tete, meme pied */
+:root{--fond-site:#07060a}
+html,body,.t-or,.t-rouge,.t-bleue,.t-violet,.c4{background:var(--fond-site)}
+.hx{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;width:100%;max-width:1360px;margin:0 auto;padding-top:4px;box-sizing:border-box}
+.hx-m{display:inline-flex;align-items:center;min-height:44px;font:13px/1.15 Georgia,"Times New Roman",serif;letter-spacing:.18em;text-transform:uppercase;color:#c9b27a;text-decoration:none}
+.hx-m:hover,.hx-m:focus-visible{color:#ffb347;text-shadow:0 0 12px rgba(247,147,26,.6)}
+.hx-m:focus-visible{outline:2px solid #ffb347;outline-offset:2px;border-radius:6px}
+.nb{display:inline-flex;align-items:center;gap:7px;flex:none;min-height:44px;padding:0 16px;box-sizing:border-box;border-radius:12px;color:#1a0f00;background:linear-gradient(#ffb347,#f7931a);font:600 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 0 18px rgba(247,147,26,.3);transition:box-shadow .2s,transform .2s}
+.nb:hover,.nb:focus-visible{color:#1a0f00;box-shadow:0 0 26px rgba(247,147,26,.55);transform:translateY(-1px)}
+.nb:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.nb-b{flex:none;width:12px;height:17px}
+.pied,.c4-bas{border-top:1px solid #2a2630;padding-top:5px}
+.pied p,.c4-bas p{margin:0}
+.pf-e{font-size:11px;color:#a89c86;letter-spacing:.02em}
+@media (max-height:480px),(max-width:400px){.hx{padding-top:0}}
+@media (max-height:480px){.pied p,.c4-bas p{display:inline}.pf-e::before{content:" · "}}
+@media (max-width:380px){.hx-m{font-size:11px;letter-spacing:.06em}.nb{padding:0 12px}}
+@media (prefers-reduced-motion:reduce){.nb{transition:none}.nb:hover,.nb:focus-visible{transform:none}}
+/* sphere v1.2.2 (consignes 1840, 1841) : tableau des batisseurs dans un cadre orange ; cle (1814) : autres IA */
+.sp-cadre{width:min(760px,100%);box-sizing:border-box;display:grid;gap:clamp(6px,1.4vh,12px);padding:clamp(8px,1.6vh,14px) clamp(10px,2vw,16px);border:2px solid #f7931a;border-radius:18px;background:#0b0907;box-shadow:0 0 24px rgba(247,147,26,.28),inset 0 0 18px rgba(247,147,26,.06)}
+.sp-kpis{display:flex;justify-content:space-around;gap:8px}
+.sp-kpi{display:grid;justify-items:center;gap:4px;color:var(--doux);font-size:clamp(11px,1.6vh,13px);line-height:1.2}
+.sp-r{display:grid;place-items:center;width:clamp(40px,7vh,56px);aspect-ratio:1;box-sizing:border-box;border-radius:50%;border:2px solid #f7931a;box-shadow:0 0 14px rgba(247,147,26,.35);font:600 clamp(16px,2.6vh,22px) Georgia,serif;color:#ffb347}
+.sp-t{width:100%;border-collapse:collapse;font-size:clamp(12px,1.7vh,14px);text-align:left}
+.sp-t th{color:var(--doux);font-weight:500;padding:clamp(3px,.8vh,6px) 8px;border-bottom:1px solid #2a2418}
+.sp-t td{padding:clamp(3px,.9vh,7px) 8px;border-bottom:1px solid #17141c;color:#d8cfbd}
+.sp-t .sp-v{color:#8f877a;font-style:italic}
+.sp-p{color:var(--doux);font-size:12px}
+.sp-p a{color:#ffb347;display:inline-flex;align-items:center;min-height:44px}
+.c4-plus{color:var(--doux);font-size:12px}
+@media (max-width:600px){.sp-t th,.sp-t td{padding-left:4px;padding-right:4px}.sp-t{font-size:12px}}
+.c4-ia-v,.c4-q>div{background:#0b0907}
+@media (max-height:480px){.sp-cadre{gap:4px;padding:6px 12px}.sp-kpi{grid-auto-flow:column;align-items:center;gap:6px}.sp-r{width:30px;font-size:14px;border-width:1.5px}.sp-t th,.sp-t td{padding:1px 8px}.sp-p a{min-height:32px}}
+/* sphere : 10 meilleurs batisseurs selon la hauteur d ecran (1854) ; etat de preuve (1852) */
+@media (max-height:860px){.sp-t tbody tr:nth-child(n+9){display:none}}
+@media (max-height:740px){.sp-t tbody tr:nth-child(n+6){display:none}}
+@media (max-height:560px){.sp-t tbody tr:nth-child(n+4){display:none}}
+@media (max-height:740px){.sp-t td{padding-top:2px;padding-bottom:2px}}
+.sp-e{color:var(--doux);font-size:12px}
+.sp-b,.sp-e i{color:#ffb347}
+/* cle : quatre boutons (1848) */
+.c4-ias{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:700px){.c4-ias{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* page 1 (Gemini 039) */
+.lg-bl{font-family:var(--sans);letter-spacing:.04em}
+.lg-entre:focus-within{animation:none;opacity:1}

@@ -15,7 +15,7 @@ Thank you for helping keep the site clean. Read `CHARTE_COMPAGNONS.md` (one page
 If in doubt, choose the private report. Pull requests are welcome to show a fix, but the published files are rebuilt and re-checked by the project: your pull request may be closed once the fix is applied another way. Your contribution still counts.
 
 ## What counts as a defect
-A defect counts only if it **replays on the frozen version**: the files in `site/`, whose fingerprints are in `MANIFESTE_SITE_V121_OUVERT.sha256`. Your issue gives:
+A defect counts only if it **replays on the frozen version**: the files in `site/`, whose fingerprints are in `MANIFESTE_SITE_V122_OUVERT.sha256`. Your issue gives:
 1. the manifest fingerprint you tested;
 2. the page, the screen size (width × height) and the browser;
 3. the minimal steps to replay it;

@@ -1,5 +1,7 @@
-version: v1.2.1
-gel: 2026-12-17T14:01:25Z
-manifeste-sha256: 0bce21cd94fd6dd254b18169e07fc24f5cc86a2b1a8105bd304aa6c5e86b69a6
-fichiers: 34
-methode: liste triee « sha256  chemin » de tous les fichiers du site sauf version.txt, calculee apres avoir remplace, dans les seuls fichiers .html, la chaine « v1.2.1 · 0bce21cd » du pied par « v1.2.1 · 00000000 » ; tous les autres fichiers (css, svg, webp, txt, _headers) sont pris tels quels. Le pied affiche les 8 premiers caracteres de ce manifeste.
+version: v1.2.2
+gel: 2026-12-17T23:10:59Z
+manifeste-sha256: 1af83eea45e014c05fbef863eafd3042f3833b4536ff73382a169a843f1174d9
+fichiers: 24
+official-fingerprint-site: the first 8 characters of manifeste-sha256 above, shown in the footer of every page as « Official fingerprint ». Anyone can recompute it from the files served by www.angedeleau.com, with the method below.
+repository-manifest: MANIFESTE_SITE_V122_OUVERT.sha256, in the public repository github.com/Spawn669/angedeleau-site, is a different fingerprint: it covers the repository files. It is not the one shown in the footer.
+methode: liste triee « sha256  chemin » de tous les fichiers du site sauf version.txt, calculee apres avoir remplace, dans les seuls fichiers .html, la chaine « v1.2.2 · 1af83eea » du pied par « v1.2.2 · 00000000 » ; tous les autres fichiers (css, svg, webp, txt, _headers) sont pris tels quels. Le pied affiche les 8 premiers caracteres de ce manifeste.
