@@ -1,0 +1,17 @@
+/*
+  ! Cache-Control
+  ! Referrer-Policy
+  ! Access-Control-Allow-Origin
+  ! Report-To
+  ! NEL
+  Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Cross-Origin-Resource-Policy: same-origin
+  Referrer-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000
+  X-Frame-Options: DENY
+  Cache-Control: public, max-age=300
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

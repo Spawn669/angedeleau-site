@@ -1,7 +1,8 @@
-version: v1.2.2
-gel: 2026-12-17T23:10:59Z
-manifeste-sha256: 1af83eea45e014c05fbef863eafd3042f3833b4536ff73382a169a843f1174d9
-fichiers: 24
+version: v1.2.3
+gel: 2026-12-18T00:46:48Z
+manifeste-sha256: 86bce18b35bdebfdbd91c86ee065ab1b641920424e138bdf808a72d89691e431
+fichiers: 27
 official-fingerprint-site: the first 8 characters of manifeste-sha256 above, shown in the footer of every page as « Official fingerprint ». Anyone can recompute it from the files served by www.angedeleau.com, with the method below.
-repository-manifest: MANIFESTE_SITE_V122_OUVERT.sha256, in the public repository github.com/Spawn669/angedeleau-site, is a different fingerprint: it covers the repository files. It is not the one shown in the footer.
-methode: liste triee « sha256  chemin » de tous les fichiers du site sauf version.txt, calculee apres avoir remplace, dans les seuls fichiers .html, la chaine « v1.2.2 · 1af83eea » du pied par « v1.2.2 · 00000000 » ; tous les autres fichiers (css, svg, webp, txt, _headers) sont pris tels quels. Le pied affiche les 8 premiers caracteres de ce manifeste.
+repository-manifest: MANIFESTE_SITE_V123_OUVERT.sha256, in the public repository github.com/Spawn669/angedeleau-site, is a different fingerprint: it covers the repository files. It is not the one shown in the footer.
+copies-config: _headers et _redirects ne sont pas servis par l hebergeur ; leurs copies exactes sont servies sous /config/headers.txt et /config/redirects.txt (L2). Elles ne prouvent pas la configuration reellement appliquee.
+methode: liste triee « sha256  chemin » de tous les fichiers du site sauf version.txt, calculee apres avoir remplace, dans les seuls fichiers .html, la chaine « v1.2.3 · 86bce18b » du pied par « v1.2.3 · 00000000 » ; tous les autres fichiers (css, svg, webp, txt, _headers, _redirects) sont pris tels quels ; depuis le site seul, prendre /config/headers.txt comme _headers et /config/redirects.txt comme _redirects (27 fichiers en tout). Le pied affiche les 8 premiers caracteres de ce manifeste.
